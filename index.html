@@ -569,7 +569,15 @@ body:has(dialog[open]) .pm41-quick,body:has(.topnav.menu-open) .pm41-quick,body:
 #pm46-booking .pm47-date-field input:focus-visible{outline:none}
 </style>
 <script id="pm-home-entry">
-  if(location.hash==='#inicio')history.replaceState(null,'',location.pathname+location.search);if(!location.hash)history.scrollRestoration='manual';addEventListener('load',()=>!location.hash&&scrollTo(0,0),{once:true});
+  if (location.hash === '#inicio') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  if (!location.hash) {
+    history.scrollRestoration = 'manual';
+    window.addEventListener('load', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, { once: true });
+  }
 </script>
 <style id="pm64-portfolio-controls">
 /* Ajuste exclusivo dos controles de detalhes de Sites e Mini Sites. */
