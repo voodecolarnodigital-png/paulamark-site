@@ -196,7 +196,7 @@
 .hero .stage .service-badge {padding-left:12px;padding-right:17px}
 .hero .stage .badge-ugc {--px:57%;--py:0%}
 @media(max-width:1150px){.hero .stage .service-badge{padding-left:11px;padding-right:14px}}
-@media(max-width:620px){.hero .stage .service-badge{padding-left:9px;padding-right:11px}.hero .stage .badge-ugc{--px:50%;--py:13.5%}}
+@media(max-width:620px){.hero .stage .service-badge{padding-left:9px;padding-right:11px}.hero .stage .badge-ugc{--px:50%;--py:0%}}
 </style>
 <style id="pm-hero-button-zoom">
 /* V17: entrada suave dos dois botões, uma vez por carregamento. */
@@ -465,7 +465,7 @@ html:has(#pm39-solution-dialog[open]){overflow:hidden;}
 .pm41-quick :focus-visible{outline:3px solid #c6a5ff;outline-offset:3px}
 body:has(dialog[open]) .pm41-quick,body:has(.topnav.menu-open) .pm41-quick,body:has(#pm25-form :is(input,textarea,select):focus) .pm41-quick{opacity:0;visibility:hidden;pointer-events:none}
 .pm-footer .pm-footer__bottom{padding-right:62px}
-@media(max-width:620px){#contato .pm41-contact-photo{inset:-50px 0 0;background-size:auto 640px;background-repeat:no-repeat;background-position:65% top;mask-image:linear-gradient(#000 0 420px,transparent 650px)}#contato .pm25-split{gap:34px}#contato .pm25-form{padding:24px 18px}.pm41-quick{right:10px;bottom:18px;gap:7px}.pm41-quick>a,.pm41-quick>button{width:40px;height:40px}.pm41-quick svg{width:20px;height:20px}}
+@media(max-width:620px){#contato .pm41-contact-photo{inset:-50px 0 0;background-size:auto 640px;background-repeat:no-repeat;background-position:65% top;mask-image:linear-gradient(#000 0 420px,transparent 650px)}#contato .pm25-split{gap:34px}#contato .pm25-form{padding:24px 18px}.pm41-quick{right:10px;bottom:18px;gap:7px;flex-direction:row}.pm41-quick>a,.pm41-quick>button{width:40px;height:40px}.pm41-quick svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.pm41-quick,.pm41-quick>*{transition:none!important}#contato .pm41-contact-photo{transform:none;will-change:auto}}
 </style><style id="pm42-reviews">
 /* Google-inspired reviews — real excerpts, initials instead of invented profile photos. */
@@ -1685,7 +1685,97 @@ const c=document.getElementById('contato'),photo=c.querySelector('.pm41-contact-
 @media(max-width:620px){#projeto-pdfs .pm25-wrap,#projeto-design .pm25-wrap{padding-inline:14px}#projeto-pdfs .pm91-preview,#projeto-design .pm92-preview{height:390px}#pm96-viewer{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:15px}#pm96-viewer[open]{padding:12px;gap:12px}#pm96-viewer .pm96-scroll{height:68dvh;padding:7px}#pm96-viewer .pm96-page{padding:4px}#pm96-viewer .pm96-head{gap:5px;padding-bottom:12px}#pm96-viewer h2{font-size:16px}#pm96-viewer .pm96-sub{font-size:12px}#pm96-viewer .pm96-control{width:32px;height:32px}#pm96-viewer.pm96-wide{width:calc(100% - 8px);max-height:calc(100dvh - 8px)}}
 
 #pm96-viewer .pm96-scrollshell{position:relative;min-height:0;flex:1 1 auto;background:#eeebf2;border-radius:9px;padding-right:13px;overflow:hidden}#pm96-viewer .pm96-scroll{scrollbar-width:none;scrollbar-gutter:auto;max-height:100%;height:min(64dvh,620px)}#pm96-viewer .pm96-scroll::-webkit-scrollbar{display:none}#pm96-viewer .pm96-track{position:absolute;top:10px;bottom:10px;right:4px;width:6px;border-radius:8px;background:#dcd3e6;touch-action:none;cursor:pointer}#pm96-viewer .pm96-track span{position:absolute;left:0;right:0;top:0;height:36px;background:#9b76c6;border-radius:8px;pointer-events:none}#pm96-viewer .pm96-track:hover span{background:#7934c5}@media(max-width:620px){#pm96-viewer .pm96-scroll{height:68dvh}}
-</style><dialog id="pm96-viewer" aria-labelledby="pm96-title"><div class="pm96-head"><div class="pm96-titlegroup"><h2 id="pm96-title"></h2><p class="pm96-sub"></p></div><div class="pm96-controls"><button class="pm96-control pm96-expand" type="button" aria-label="Expandir visualizador" title="Expandir visualizador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button><button class="pm96-control pm96-close" type="button" aria-label="Fechar visualizador" title="Fechar visualizador" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="pm96-scrollshell"><div class="pm96-scroll" tabindex="0" role="region" aria-label="Páginas demonstrativas do projeto"><div class="pm96-pages"></div></div><div class="pm96-track" aria-hidden="true"><span></span></div></div><div class="pm96-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></svg><span>Role para explorar o projeto</span></div></dialog><script id="pm96-document-viewer-script">(()=>{const d=document.getElementById('pm96-viewer'),pages=d.querySelector('.pm96-pages'),scroll=d.querySelector('.pm96-scroll'),expand=d.querySelector('.pm96-expand'),close=d.querySelector('.pm96-close');let trigger=null,previousOverflow='';const rail=d.querySelector('.pm96-track'),thumb=rail.firstElementChild;function syncRail(){const h=rail.clientHeight;if(!h)return;const max=scroll.scrollHeight-scroll.clientHeight,sz=Math.min(h,Math.max(35,h*scroll.clientHeight/Math.max(1,scroll.scrollHeight)));thumb.style.height=sz+'px';thumb.style.top=(max>0?(h-sz)*scroll.scrollTop/max:0)+'px'}scroll.addEventListener('scroll',syncRail,{passive:true});new ResizeObserver(syncRail).observe(scroll);new ResizeObserver(syncRail).observe(pages);let held=false,offset=0;function dragRail(e){const r=rail.getBoundingClientRect(),range=r.height-thumb.offsetHeight;if(range>0)scroll.scrollTop=Math.max(0,Math.min(1,(e.clientY-r.top-offset)/range))*(scroll.scrollHeight-scroll.clientHeight)}rail.addEventListener('pointerdown',e=>{e.preventDefault();const t=thumb.getBoundingClientRect();offset=e.clientY>=t.top&&e.clientY<=t.bottom?e.clientY-t.top:t.height/2;held=true;rail.setPointerCapture(e.pointerId);dragRail(e)});rail.addEventListener('pointermove',e=>{if(held)dragRail(e)});rail.addEventListener('pointerup',()=>held=false);rail.addEventListener('pointercancel',()=>held=false);function resetExpand(){d.classList.remove('pm96-wide');expand.setAttribute('aria-pressed','false');expand.setAttribute('aria-label','Expandir visualizador');expand.title='Expandir visualizador'}document.querySelectorAll('#projeto-pdfs .pm96-open,#projeto-design .pm96-open').forEach(b=>{const card=b.closest('article');b.setAttribute('aria-label','Ampliar '+card.querySelector('h3').textContent);b.addEventListener('click',()=>{trigger=b;d.querySelector('h2').textContent=card.querySelector('h3').textContent;d.querySelector('.pm96-sub').textContent=card.querySelector('.pm91-type,.pm92-type').childNodes[0].textContent.trim();pages.replaceChildren();card.querySelectorAll('.pm91-pages img,.pm92-pages img').forEach((img,i)=>{const wrap=document.createElement('div');wrap.className='pm96-page';const image=img.cloneNode(true);image.removeAttribute('loading');wrap.append(image);pages.append(wrap)});resetExpand();previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';d.showModal();scroll.scrollTop=0;requestAnimationFrame(syncRail);close.focus({preventScroll:true})})});expand.addEventListener('click',()=>{const wide=d.classList.toggle('pm96-wide');expand.setAttribute('aria-pressed',String(wide));expand.setAttribute('aria-label',wide?'Reduzir visualizador':'Expandir visualizador');expand.title=wide?'Reduzir visualizador':'Expandir visualizador'});close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;pages.replaceChildren();resetExpand();trigger?.focus({preventScroll:true});trigger=null});window.addEventListener('hashchange',()=>{if(d.open)d.close()})})();</script><style id="pm97-premium-card">
+</style><dialog id="pm96-viewer" aria-labelledby="pm96-title"><div class="pm96-head"><div class="pm96-titlegroup"><h2 id="pm96-title"></h2><p class="pm96-sub"></p></div><div class="pm96-controls"><button class="pm96-control pm96-expand" type="button" aria-label="Expandir visualizador" title="Expandir visualizador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button><button class="pm96-control pm96-close" type="button" aria-label="Fechar visualizador" title="Fechar visualizador" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="pm96-scrollshell"><div class="pm96-scroll" tabindex="0" role="region" aria-label="Páginas demonstrativas do projeto"><div class="pm96-pages"></div></div><div class="pm96-track" aria-hidden="true"><span></span></div></div><div class="pm96-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></svg><span>Role para explorar o projeto</span></div></dialog><style id="pm124-preview-controls">
+#projeto-pdfs .pm91-pages img,#projeto-design .pm92-pages img{cursor:zoom-in}
+#projeto-youtube .pm72-preview img{cursor:pointer}
+#projeto-pdfs .pm91-pages img:focus-visible,#projeto-design .pm92-pages img:focus-visible,#projeto-youtube .pm72-preview img:focus-visible{outline:2px solid #7934c5;outline-offset:-3px}
+</style><script id="pm96-document-viewer-script">(()=>{const d=document.getElementById('pm96-viewer'),pages=d.querySelector('.pm96-pages'),scroll=d.querySelector('.pm96-scroll'),expand=d.querySelector('.pm96-expand'),close=d.querySelector('.pm96-close');let trigger=null,previousOverflow='';const rail=d.querySelector('.pm96-track'),thumb=rail.firstElementChild;function syncRail(){const h=rail.clientHeight;if(!h)return;const max=scroll.scrollHeight-scroll.clientHeight,sz=Math.min(h,Math.max(35,h*scroll.clientHeight/Math.max(1,scroll.scrollHeight)));thumb.style.height=sz+'px';thumb.style.top=(max>0?(h-sz)*scroll.scrollTop/max:0)+'px'}scroll.addEventListener('scroll',syncRail,{passive:true});new ResizeObserver(syncRail).observe(scroll);new ResizeObserver(syncRail).observe(pages);let held=false,offset=0;function dragRail(e){const r=rail.getBoundingClientRect(),range=r.height-thumb.offsetHeight;if(range>0)scroll.scrollTop=Math.max(0,Math.min(1,(e.clientY-r.top-offset)/range))*(scroll.scrollHeight-scroll.clientHeight)}rail.addEventListener('pointerdown',e=>{e.preventDefault();const t=thumb.getBoundingClientRect();offset=e.clientY>=t.top&&e.clientY<=t.bottom?e.clientY-t.top:t.height/2;held=true;rail.setPointerCapture(e.pointerId);dragRail(e)});rail.addEventListener('pointermove',e=>{if(held)dragRail(e)});rail.addEventListener('pointerup',()=>held=false);rail.addEventListener('pointercancel',()=>held=false);function resetExpand(){d.classList.remove('pm96-wide');expand.setAttribute('aria-pressed','false');expand.setAttribute('aria-label','Expandir visualizador');expand.title='Expandir visualizador'}
+function openDocument(card, opener) {
+  if (d.open) return;
+  trigger = opener;
+  d.querySelector('h2').textContent = card.querySelector('h3').textContent;
+  const type = card.querySelector('.pm91-type,.pm92-type');
+  d.querySelector('.pm96-sub').textContent = type.childNodes[0].textContent.trim();
+  pages.replaceChildren();
+  card.querySelectorAll('.pm91-pages img,.pm92-pages img').forEach(img => {
+    const wrap = document.createElement('div');
+    wrap.className = 'pm96-page';
+    const image = img.cloneNode(true);
+    ['loading','role','tabindex','aria-label','aria-controls','aria-haspopup'].forEach(name => image.removeAttribute(name));
+    wrap.append(image);
+    pages.append(wrap);
+  });
+  resetExpand();
+  previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  d.showModal();
+  scroll.scrollTop = 0;
+  requestAnimationFrame(syncRail);
+  close.focus({preventScroll:true});
+}
+document.querySelectorAll('#projeto-pdfs .pm96-open,#projeto-design .pm96-open').forEach(button => {
+  const card = button.closest('article');
+  button.setAttribute('aria-label', 'Ampliar ' + card.querySelector('h3').textContent);
+  button.addEventListener('click', () => openDocument(card, button));
+});
+/* pm124-gesture-start */
+function bindImagePreviews(previews, open) {
+  let press = null;
+  const cancel = () => { if (press) press.cancelled = true; };
+  const moved = event => {
+    if (press && event.pointerId === press.id && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) cancel();
+  };
+  document.addEventListener('pointerdown', event => {
+    if (press && event.pointerId !== press.id) cancel();
+  }, {capture:true, passive:true});
+  document.addEventListener('pointermove', moved, {passive:true});
+  document.addEventListener('pointerup', event => {
+    if (!press || event.pointerId !== press.id) return;
+    moved(event);
+    press.released = true;
+  }, {passive:true});
+  ['pointercancel','scroll','wheel','dragstart','contextmenu'].forEach(type => {
+    document.addEventListener(type, cancel, {capture:true, passive:true});
+  });
+  ['blur','resize'].forEach(type => window.addEventListener(type, cancel, {passive:true}));
+  document.addEventListener('visibilitychange', cancel);
+  previews.forEach(image => {
+    const card = image.closest('article');
+    const channel = card.querySelector('a[href^="https://www.youtube.com/channel/"]');
+    image.setAttribute('role', channel ? 'link' : 'button');
+    image.setAttribute('tabindex', '0');
+    if (!channel) {
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute('aria-controls', 'pm96-viewer');
+    }
+    image.setAttribute('aria-label', (channel ? 'Visitar canal ' : 'Ampliar ') + card.querySelector('h3').textContent);
+    image.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      press = {image, id:event.pointerId, x:event.clientX, y:event.clientY, time:event.timeStamp, released:false, cancelled:false};
+    }, {passive:true});
+    image.addEventListener('click', event => {
+      const candidate = press;
+      press = null;
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.detail === 0) { open(card, image); return; }
+      if (candidate && candidate.image === image && candidate.released && !candidate.cancelled && event.timeStamp - candidate.time <= 650) open(card, image);
+    });
+    image.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (event.repeat) return;
+      press = null;
+      open(card, image);
+    });
+  });
+}
+/* pm124-gesture-end */
+bindImagePreviews(document.querySelectorAll('#projeto-pdfs .pm91-pages img,#projeto-design .pm92-pages img,#projeto-youtube .pm72-preview img'), (card, image) => {
+  const channel = card.querySelector('a[href^="https://www.youtube.com/channel/"]');
+  if (channel) channel.click();
+  else openDocument(card, image);
+});
+expand.addEventListener('click',()=>{const wide=d.classList.toggle('pm96-wide');expand.setAttribute('aria-pressed',String(wide));expand.setAttribute('aria-label',wide?'Reduzir visualizador':'Expandir visualizador');expand.title=wide?'Reduzir visualizador':'Expandir visualizador'});close.addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;pages.replaceChildren();resetExpand();trigger?.focus({preventScroll:true});trigger=null});window.addEventListener('hashchange',()=>{if(d.open)d.close()})})();</script><style id="pm97-premium-card">
 :is(#projeto-pdfs,#projeto-design) :is(.pm91-card,.pm92-card){background:#222226;color:#f6f5f7;border:1px solid #414047;border-radius:16px;box-shadow:0 10px 26px #21183820;overflow:hidden}
 :is(#projeto-pdfs,#projeto-design) :is(.pm91-card,.pm92-card):hover{border-color:#766087;box-shadow:0 14px 32px #21183830}
 :is(#projeto-pdfs,#projeto-design) .pm93-viewer{background:transparent;padding:14px 12px 0;box-sizing:border-box}
